@@ -20,6 +20,18 @@ public class LightingScript : MonoBehaviour
     private Coroutine fadeRoutine;
     private static LightingScript instance;
 
+    public AudioSource audioSource;
+    public AudioClip AudioClip;
+
+    void ChangeAudio()
+    {
+        if (audioSource != AudioClip)
+        {
+            audioSource.clip = AudioClip;
+            audioSource.Play();
+        }
+    }
+
     //makes instance of the lighting script
     void Start()
     {
@@ -34,6 +46,7 @@ public class LightingScript : MonoBehaviour
             RenderSettings.fogColor = color;
             RenderSettings.ambientIntensity = ambient;
             sun.intensity = sunlight;
+            ChangeAudio();
         }
     }
 
@@ -50,6 +63,8 @@ public class LightingScript : MonoBehaviour
 
             instance = this;
             fadeRoutine = StartCoroutine(FadeLighting());
+
+            ChangeAudio();
         }
     }
 

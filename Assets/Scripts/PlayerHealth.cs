@@ -4,7 +4,7 @@ using UnityEngine;
 public class PlayerHealth : MonoBehaviour
 {
     //health variables
-    public float maxHealth = 100f;
+    public float maxHealth;
     public float currentHealth;
     public bool IsDead { get; private set; }
     public event Action<float, float> OnHealthChanged;
@@ -20,6 +20,19 @@ public class PlayerHealth : MonoBehaviour
     //player spawn
     private void Awake()
     {
+        if(MainMenu.difficulty == MainMenu.Difficulty.Easy)
+        {
+            maxHealth = 150f;
+        }
+        else if(MainMenu.difficulty == MainMenu.Difficulty.Medium)
+        {
+            maxHealth = 100f;
+        }
+        else if(MainMenu.difficulty == MainMenu.Difficulty.Hard)
+        {
+            maxHealth = 75f;
+        }
+        
         currentHealth = maxHealth;
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }

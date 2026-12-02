@@ -4,7 +4,7 @@ using System.Collections.Generic;
 public class BossAttack : MonoBehaviour
 {
     //gets the boss colliders and enables and disables them when attacking
-    public float damage = 15f;
+    public float damage;
 
     private Collider fistCollider;
     private bool canDamage;
@@ -13,6 +13,18 @@ public class BossAttack : MonoBehaviour
 
     void Awake()
     {
+        if(MainMenu.difficulty == MainMenu.Difficulty.Easy)
+        {
+            damage = 10f;
+        }
+        else if(MainMenu.difficulty == MainMenu.Difficulty.Medium)
+        {
+            damage = 15f;
+        }
+        else if(MainMenu.difficulty == MainMenu.Difficulty.Hard)
+        {
+            damage = 25f;
+        }
         fistCollider = GetComponent<Collider>();
         fistCollider.enabled = false;
     }
